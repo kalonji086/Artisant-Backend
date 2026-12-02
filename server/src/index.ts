@@ -9,6 +9,7 @@ import rateLimit from 'express-rate-limit';
 
 import artisanRoutes from './api/artisan.routes';
 import accountRoutes from './api/account.routes';
+import placesRoutes from './api/places.routes';
 import quoteRoutes from './api/quote.routes';
 import adminRoutes from './api/admin.routes';
 import webhookRoutes from './api/webhook.routes';
@@ -147,6 +148,7 @@ app.use(generalLimiter);
 // ============================================
 app.use(`${API_VERSION}/artisans`, authLimiter, artisanRoutes);
 app.use(`${API_VERSION}/account`, authLimiter, accountRoutes);
+app.use(`${API_VERSION}/places`, authLimiter, placesRoutes);
 app.use(`${API_VERSION}/quotes`, quoteLimiter, quoteRoutes);
 app.use(`${API_VERSION}/business`, authLimiter, businessRoutes);
 app.use(`${API_VERSION}/admin/marketing`, marketingRouter);
