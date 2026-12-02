@@ -181,6 +181,17 @@ npm --prefix server run admin:create -- --env-file .env.production.local
 Les fichiers `.env.*.local` sont ignorés par Git. Ne jamais publier ni partager
 la clé `service_role`.
 
+## Installer le portail Admin (PWA)
+
+Le portail Admin peut être installé depuis un navigateur compatible après son
+déploiement en HTTPS. Dans Chrome ou Edge, utilisez le bouton **Installer
+l’application** du portail ou l’option d’installation du navigateur. Sur iPhone
+ou iPad, utilisez le menu de partage de Safari puis **Sur l’écran d’accueil**.
+Le service worker conserve le shell et les icônes, puis met en cache les
+ressources statiques au fil des requêtes. Les données et actions Admin
+nécessitent toujours une connexion; le portail ne fournit pas un mode hors
+ligne complet.
+
 ## Déploiement
 
 Le dépôt de déploiement est `kalonji086/Artisant-Backend`, branche `main`.

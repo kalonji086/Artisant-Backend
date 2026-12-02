@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { useAdminPresence, useLiveCounts, useSessionDuration } from '../lib/presence';
 import { initials } from '../utils/format';
+import PwaInstallButton from './PwaInstallButton';
 import SecurityLoginAlerts from './SecurityLoginAlerts';
 import {
   BriefcaseIcon,
@@ -263,6 +264,7 @@ export default function Layout() {
           </div>
 
           <div className="ml-auto flex items-center gap-3">
+            <PwaInstallButton />
             <a
               href={PREMIUM_DASHBOARD_URL}
               target="_blank"

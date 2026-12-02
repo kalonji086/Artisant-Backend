@@ -1,0 +1,26 @@
+{
+  "id": "/admin/",
+  "name": "ARTISANTS — Administration",
+  "short_name": "ARTISANTS Admin",
+  "description": "Tableau de bord administrateur de la plateforme ARTISANTS",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B1F33",
+  "icons": [
+    {
+      "src": "/admin/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
