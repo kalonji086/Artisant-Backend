@@ -5,12 +5,12 @@ const META: Record<string, { label: string; className: string }> = {
   pending: { label: 'En attente', className: 'bg-amber-50 text-amber-700 ring-amber-200' },
   accepted: { label: 'Accepté', className: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
   rejected: { label: 'Rejeté', className: 'bg-rose-50 text-rose-700 ring-rose-200' },
-  completed: { label: 'Terminé', className: 'bg-sky-50 text-sky-700 ring-sky-200' },
+  completed: { label: 'Terminé', className: 'bg-teal-50 text-teal-700 ring-teal-200' },
   // Statuts de demande employeur
   approved: { label: 'Approuvée', className: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
   // Rôles
   admin: { label: 'Admin', className: 'bg-violet-50 text-violet-700 ring-violet-200' },
-  client: { label: 'Client', className: 'bg-sky-50 text-sky-700 ring-sky-200' },
+  client: { label: 'Client', className: 'bg-cyan-50 text-cyan-700 ring-cyan-200' },
   artisan: { label: 'Artisan', className: 'bg-brand-light text-brand-dark ring-brand/30' },
 };
 

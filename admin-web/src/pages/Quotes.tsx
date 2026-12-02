@@ -161,7 +161,7 @@ export default function Quotes() {
                               label: `${quote.client_name ?? 'Client'} — ${quote.description || 'Sans description'}`,
                             })
                           }
-                          className="rounded-lg bg-gradient-to-r from-brand to-sky-500 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:opacity-90"
+                          className="rounded-lg bg-gradient-to-r from-brand to-teal-400 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:opacity-90"
                         >
                           {quote.status === 'unassigned' ? 'Assigner' : 'Réassigner'}
                         </button>

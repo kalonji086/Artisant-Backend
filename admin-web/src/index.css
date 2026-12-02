@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Couleurs de marque ARTISANTS (alignées sur l'app mobile) */
-  --color-brand: #208aef;
-  --color-brand-dark: #1871c4;
-  --color-brand-light: #e8f4fe;
-  --color-ink: #101828;
-  --color-muted: #60646c;
-  --color-surface: #f0f0f3;
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+  --color-brand-light: #ccfbf1;
+  --color-ink: #102a43;
+  --color-muted: #64748b;
+  --color-surface: #f2f7f8;
 }
 
 html {
@@ -29,6 +28,34 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.admin-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgb(20 184 166 / 7%), transparent 34rem),
+    var(--color-surface);
+}
+
+.admin-shell .rounded-2xl.border.bg-white {
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 26px rgb(16 42 67 / 5%);
+}
+
+.admin-shell ::selection {
+  background: #99f6e4;
+  color: #102a43;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell *,
+  .admin-shell *::before,
+  .admin-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Éditeur d'emails façon Word : rétablit les styles de titres/listes neutralisés par Tailwind */
 .doc-editor {
   font-family: Arial, Helvetica, sans-serif;
@@ -44,7 +71,7 @@ body {
 .doc-editor ul { list-style: disc; padding-left: 1.6em; margin: 0 0 0.8em; }
 .doc-editor ol { list-style: decimal; padding-left: 1.6em; margin: 0 0 0.8em; }
 .doc-editor blockquote { border-left: 4px solid #cbd5e1; margin: 0.8em 0; padding-left: 1em; color: #475569; }
-.doc-editor a { color: #208aef; text-decoration: underline; }
+.doc-editor a { color: var(--color-brand); text-decoration: underline; }
 .doc-editor img { max-width: 100%; height: auto; }
 .doc-editor hr { border: 0; border-top: 1px solid #cbd5e1; margin: 1em 0; }
 .doc-editor table { border-collapse: collapse; }

@@ -28,16 +28,16 @@ import {
   TrendIcon,
   UsersIcon,
 } from '../components/icons';
-import { EmptyState, ErrorState, LoadingBlock, PageHeader, Spinner } from '../components/ui';
+import { EmptyState, ErrorState, LoadingBlock, Spinner } from '../components/ui';
 import { AdminService, apiErrorMessage } from '../lib/api';
 import type { AdminStats, EmployerRequest } from '../types';
 import { formatDate, formatNumber, initials, monthLabel } from '../utils/format';
 
 const STATUS_COLORS: Record<string, string> = {
   pending: '#f59e0b',
-  accepted: '#10b981',
+  accepted: '#0f766e',
   rejected: '#f43f5e',
-  completed: '#0ea5e9',
+  completed: '#155e75',
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -48,9 +48,9 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const PROFILE_SEGMENTS = [
-  { key: 'users', label: 'Utilisateurs', color: '#2563eb' },
-  { key: 'clients', label: 'Clients', color: '#10b981' },
-  { key: 'artisans', label: 'Artisans', color: '#8b5cf6' },
+  { key: 'users', label: 'Utilisateurs', color: '#102a43' },
+  { key: 'clients', label: 'Clients', color: '#0f766e' },
+  { key: 'artisans', label: 'Artisans', color: '#14b8a6' },
   { key: 'enterprises', label: 'Entreprises', color: '#f59e0b' },
   { key: 'subcontractors', label: 'Sous-traitance', color: '#ec4899' },
 ] as const;
@@ -198,7 +198,13 @@ export default function Dashboard() {
           </div>
         ) : null}
 
-        {/* KPIs */}
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">Indicateurs clés</p>
+            <h2 className="mt-1 text-lg font-bold text-ink">Santé de la plateforme</h2>
+          </div>
+          <p className="text-xs text-muted">Comptes, demandes et activité récente</p>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="Utilisateurs"
@@ -279,7 +285,7 @@ export default function Dashboard() {
                 layout="vertical"
                 margin={{ top: 4, right: 24, left: 4, bottom: 4 }}
               >
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#eef2f6" />
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e5eeef" />
                 <XAxis type="number" hide allowDecimals={false} />
                 <YAxis
                   type="category"
@@ -381,7 +387,7 @@ export default function Dashboard() {
                 onResize={(width) => setSignupChartWidth(width)}
               >
                 <AreaChart data={stats.signupsByMonth} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f6" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5eeef" />
                   <XAxis
                     dataKey="month"
                     tickFormatter={monthLabel}
@@ -404,14 +410,14 @@ export default function Dashboard() {
                   />
                   <defs>
                     <linearGradient id="signupFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#208aef" stopOpacity={0.28} />
-                      <stop offset="95%" stopColor="#208aef" stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="#0f766e" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#0f766e" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
                   <Area
                     type="monotone"
                     dataKey="count"
-                    stroke="#208aef"
+                    stroke="#0f766e"
                     strokeWidth={2.5}
                     fill="url(#signupFill)"
                     activeDot={{ r: 5, strokeWidth: 2, stroke: '#fff' }}
@@ -435,7 +441,7 @@ export default function Dashboard() {
                     layout="vertical"
                     margin={{ top: 4, right: 16, left: 4, bottom: 4 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#eef2f6" />
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e5eeef" />
                     <XAxis type="number" hide allowDecimals={false} />
                     <YAxis
                       type="category"
@@ -449,7 +455,7 @@ export default function Dashboard() {
                       cursor={{ fill: '#f8fafc' }}
                       formatter={(value) => [formatNumber(Number(value)), 'Services']}
                     />
-                    <Bar dataKey="count" fill="#10b981" radius={[0, 6, 6, 0]} maxBarSize={18} />
+                    <Bar dataKey="count" fill="#0f766e" radius={[0, 6, 6, 0]} maxBarSize={18} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -578,40 +584,51 @@ export default function Dashboard() {
 
   return (
     <div>
-      <PageHeader
-        title="Tableau de bord"
-        subtitle="Vue d'ensemble de la plateforme ARTISANTS"
-        icon={<GridIcon className="h-6 w-6" />}
-        actions={
-          <>
-            <div className="flex flex-col gap-1 text-xs text-muted sm:items-end" aria-live="polite">
-              <span className="inline-flex items-center gap-2">
+      <section className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1F33] via-[#0F766E] to-[#0B5D58] p-5 text-white shadow-xl shadow-teal-950/10 sm:p-7">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-24 h-72 w-72 rounded-full border border-white/10" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-16 h-56 w-56 rounded-full border border-white/10" />
+        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-teal-100 shadow-inner">
+              <GridIcon className="h-6 w-6" />
+            </span>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-teal-100">ARTISANTS · Administration</p>
+              <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Tableau de bord</h1>
+              <p className="mt-1 max-w-xl text-sm text-teal-50/85">
+                Une vue claire des comptes, des services et des opérations de la plateforme.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-sm" aria-live="polite">
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-white">
                 <span
                   className={[
                     'h-2 w-2 rounded-full',
-                    refreshing ? 'animate-pulse bg-brand' : lastUpdated ? 'bg-emerald-500' : 'bg-gray-300',
+                    refreshing ? 'animate-pulse bg-amber-300' : lastUpdated ? 'bg-teal-300' : 'bg-slate-300',
                   ].join(' ')}
                 />
-                {refreshing
-                  ? 'Mise à jour des données…'
-                  : lastUpdated
-                    ? `Mis à jour à ${lastUpdated.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`
-                    : 'En attente des données'}
+                {refreshing ? 'Mise à jour en cours' : lastUpdated ? 'Données synchronisées' : 'En attente des données'}
               </span>
-              <span>Actualisation automatique · 30 s</span>
+              <p className="mt-1 pl-4 text-[11px] text-teal-50/75">
+                {lastUpdated
+                  ? `Actualisé à ${lastUpdated.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} · auto. 30 s`
+                  : 'Actualisation automatique · 30 s'}
+              </p>
             </div>
             <button
               type="button"
               onClick={() => void load()}
               disabled={loading || refreshing}
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-brand-dark shadow-lg transition hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading || refreshing ? <Spinner className="h-4 w-4 text-brand" /> : null}
               Actualiser
             </button>
-          </>
-        }
-      />
+          </div>
+        </div>
+      </section>
 
       {renderContent()}
 

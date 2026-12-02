@@ -33,7 +33,7 @@ const previewDoc = (html: string) => {
   for (const [k, v] of Object.entries(SAMPLE)) out = out.split(k).join(v);
   return `<!doctype html><html><body style="margin:0;background:#f0f0f3;font-family:Arial,sans-serif;">
 <div style="max-width:640px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;">
-<div style="background:#208aef;color:#fff;padding:20px;text-align:center;font-size:22px;font-weight:700;letter-spacing:1px;">ARTISANTS</div>
+<div style="background:#0f766e;color:#fff;padding:20px;text-align:center;font-size:22px;font-weight:700;letter-spacing:1px;">ARTISANTS</div>
 <div style="padding:32px 36px;color:#1f2937;font-size:15px;line-height:1.6;">${out}</div>
 <div style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:16px;text-align:center;font-size:12px;color:#6b7280;">Se désinscrire</div>
 </div></body></html>`;

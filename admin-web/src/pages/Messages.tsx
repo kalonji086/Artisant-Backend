@@ -241,7 +241,7 @@ export default function Messages() {
                     <button
                       type="submit"
                       disabled={!text.trim() || sending}
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-sky-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-teal-400 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
                     >
                       <SendIcon className="h-4 w-4" /> Envoyer
                     </button>

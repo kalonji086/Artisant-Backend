@@ -22,14 +22,14 @@ export function PageHeader({
   icon?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div className="flex items-center gap-3">
         {icon ? (
-          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-sky-500 text-white shadow-lg shadow-brand/30">
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-[#102A43] text-white shadow-lg shadow-brand/25">
             {icon}
           </span>
         ) : (
-          <span className="h-10 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-brand to-sky-400" />
+          <span className="h-10 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-brand to-teal-300" />
         )}
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink">{title}</h1>
@@ -44,7 +44,7 @@ export function PageHeader({
 export type Tone = 'brand' | 'green' | 'amber' | 'violet' | 'rose' | 'sky';
 
 const TONE_STYLES: Record<Tone, string> = {
-  brand: 'from-brand to-sky-500 shadow-brand/30',
+  brand: 'from-brand to-teal-400 shadow-brand/30',
   green: 'from-emerald-500 to-teal-400 shadow-emerald-500/30',
   amber: 'from-amber-500 to-orange-400 shadow-amber-500/30',
   violet: 'from-violet-500 to-fuchsia-400 shadow-violet-500/30',
@@ -101,7 +101,7 @@ export function FilterTabs({
           className={[
             'rounded-full px-3.5 py-1.5 text-sm font-medium transition',
             value === o.value
-              ? 'bg-gradient-to-r from-brand to-sky-500 text-white shadow-md shadow-brand/25'
+              ? 'bg-gradient-to-r from-brand to-teal-400 text-white shadow-md shadow-brand/25'
               : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:bg-gray-50',
           ].join(' ')}
         >

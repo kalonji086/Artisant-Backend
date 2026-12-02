@@ -103,14 +103,14 @@ export default function Layout() {
       'group relative flex items-center gap-3 rounded-xl py-2.5 text-sm font-medium transition-all duration-200',
       collapsed ? 'px-3 lg:justify-center lg:px-0' : 'px-3',
       isActive
-        ? 'bg-gradient-to-r from-brand to-sky-500 text-white shadow-lg shadow-brand/30'
+        ? 'bg-gradient-to-r from-brand to-teal-400 text-white shadow-lg shadow-brand/30'
         : 'text-slate-300 hover:bg-white/10 hover:text-white',
     ].join(' ');
 
   const dot = connected ? 'bg-emerald-400' : 'bg-rose-500';
 
   return (
-    <div className="flex min-h-screen">
+    <div className="admin-shell flex min-h-screen">
       {mobileOpen ? (
         <div
           className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden"
@@ -121,7 +121,7 @@ export default function Layout() {
 
       <aside
         className={[
-          'fixed inset-y-0 left-0 z-40 flex w-72 flex-col bg-gradient-to-b from-[#0b1b33] via-[#0d2548] to-[#0b1b33] text-white shadow-2xl transition-all duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-72 flex-col bg-gradient-to-b from-[#0B1F33] via-[#103B4A] to-[#0B1F33] text-white shadow-2xl transition-all duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
           collapsed ? 'lg:w-20' : 'lg:w-72',
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         ].join(' ')}
@@ -136,7 +136,7 @@ export default function Layout() {
             <img src={logo} alt="Logo ARTISANTS" className="h-11 w-11 shrink-0 rounded-xl bg-white object-contain p-0.5 shadow-md" />
             <div className={['leading-tight', hideWhenCollapsed].join(' ')}>
               <p className="text-base font-extrabold tracking-[0.18em] text-white">ARTISANTS</p>
-              <p className="text-xs font-medium text-sky-300">Administration</p>
+              <p className="text-xs font-medium text-teal-200">Administration</p>
             </div>
           </div>
           <button
@@ -152,7 +152,7 @@ export default function Layout() {
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Navigation principale">
           {NAV_GROUPS.map((group) => (
             <div key={group.title}>
-              <p className={['mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500', hideWhenCollapsed].join(' ')}>
+              <p className={['mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-100/55', hideWhenCollapsed].join(' ')}>
                 {group.title}
               </p>
               <div className="space-y-1">
@@ -178,7 +178,7 @@ export default function Layout() {
             target="_blank"
             rel="noopener noreferrer"
             title="TOGETHE TECH - Dashboard Premium"
-            className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-500/30 transition hover:opacity-90"
+            className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-400 px-3 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-900/25 transition hover:brightness-105"
           >
             <ExternalLinkIcon className={icon} />
             <span className={hideWhenCollapsed}>Dashboard Premium</span>
@@ -247,7 +247,7 @@ export default function Layout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <SecurityLoginAlerts />
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-gray-200/70 bg-white/80 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/85 px-4 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl sm:px-6">
           <button
             type="button"
             className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden"
@@ -257,14 +257,17 @@ export default function Layout() {
             <MenuIcon className="h-5 w-5" />
           </button>
           <img src={logo} alt="" className="h-8 w-8 rounded-lg lg:hidden" />
-          <p className="hidden text-sm text-muted sm:block">Plateforme ARTISANTS — espace administrateur</p>
+          <div className="hidden sm:block">
+            <p className="text-sm font-semibold text-ink">Espace administrateur</p>
+            <p className="text-[11px] tracking-wide text-muted">PILOTAGE DE LA PLATEFORME</p>
+          </div>
 
           <div className="ml-auto flex items-center gap-3">
             <a
               href={PREMIUM_DASHBOARD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-violet-500/30 transition hover:opacity-90 md:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-cyan-500 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-teal-900/20 transition hover:brightness-105 md:inline-flex"
             >
               <ExternalLinkIcon className="h-4 w-4" />
               Dashboard Premium
@@ -272,7 +275,7 @@ export default function Layout() {
             <span
               className={[
                 'hidden items-center gap-2 rounded-full px-3 py-1 text-xs font-medium sm:inline-flex',
-                connected ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700',
+                connected ? 'bg-teal-50 text-teal-800 ring-1 ring-teal-200' : 'bg-rose-50 text-rose-700 ring-1 ring-rose-200',
               ].join(' ')}
             >
               <span className={['h-2 w-2 rounded-full', dot, connected ? 'animate-pulse' : ''].join(' ')} />

@@ -173,7 +173,7 @@ export default function EmployerRequests() {
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div className="flex min-w-0 gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-sky-400 text-sm font-bold text-white shadow-sm">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-teal-400 text-sm font-bold text-white shadow-sm">
                     {initials(request.company_name)}
                   </span>
                   <div className="min-w-0">

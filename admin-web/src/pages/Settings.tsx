@@ -215,7 +215,7 @@ export default function Settings() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:opacity-90 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-teal-400 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:opacity-90 disabled:opacity-60"
             >
               {saving ? <Spinner className="h-4 w-4" /> : null}
               {saving ? 'Enregistrement…' : 'Enregistrer les paramètres'}

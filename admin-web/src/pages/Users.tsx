@@ -283,7 +283,7 @@ function UserAvatar({ profile, large = false }: { profile: Profile; large?: bool
   const size = large ? 'h-12 w-12 text-sm' : 'h-10 w-10 text-xs';
 
   return (
-    <span className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-brand to-sky-400 font-bold text-white shadow-sm`}>
+    <span className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-brand to-teal-400 font-bold text-white shadow-sm`}>
       {profile.avatar_url && !failed ? (
         <img
           src={profile.avatar_url}
